@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Doctor Dashboard";
+}
+
+<h2>Welcome @ViewBag.DoctorName</h2>
+
+<ul class="list-group">
+    <li class="list-group-item">
+        <a asp-action="MySchedule">My Schedule</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-action="PatientAppointments">Patient Appointments</a>
+    </li>
+</ul>

@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var role = ViewBag.Role as string;
+    var userId = ViewBag.UserID as string;
+}
+
+<h2>Welcome to the Dashboard</h2>
+<p><strong>Role:</strong> @role</p>
+<p><strong>User ID:</strong> @userId</p>
+
+@if (role == "Admin")
+{
+    <p>Welcome Admin! You can manage hospitals, doctors, and users.</p>
+    <a href="/Hospital">Manage Hospitals</a>
+}
+else if (role == "Doctor")
+{
+    <p>Welcome Doctor! View your schedule and appointments.</p>
+}
+else if (role == "Patient")
+{
+    <p>Welcome Patient! Book and manage your appointments.</p>
+}

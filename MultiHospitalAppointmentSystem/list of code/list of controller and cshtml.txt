@@ -1,0 +1,157 @@
+﻿| **Module / Feature**                                | **Status**     | **Remarks**                                |
+| --------------------------------------------------- | -------------- | ------------------------------------------ |
+| **1. Admin Login**                                  | ✅ Done         | Session-based login                        |
+| **2. Patient Registration & Login**                 | ✅ Done         | Auto-assigns "Patient" role                |
+| **3. Doctor Login**                                 | ✅ Done         | Based on existing user info                |
+| **4. Role-Based Access (Admin / Doctor / Patient)** | ✅ Done         | Uses session roles                         |
+| **5. Admin Dashboard**                              | ✅ Done         | Summary cards shown                        |
+| **6. Patient Dashboard**                            | ✅ Done         | Booking + viewing appointments             |
+| **7. Doctor Dashboard**                             | ✅ Done         | Schedule + appointments                    |
+| **8. Manage Hospitals (CRUD)**                      | 🔄 In Progress | Controller done, Views next                |
+| **9. Manage Doctors (CRUD)**                        | ❌ Not Yet      | Will follow hospital management            |
+| **10. Manage Patients (View only)**                 | ❌ Not Yet      | Optional                                   |S
+| **11. Manage Appointments (Admin)**                 | ✅ Done         | Admin can view all                         |
+| **12. Appointment Booking (Patient)**               | ✅ Done         | Status = "Pending"                         |
+| **13. Cancel Appointment (Patient)**                | ✅ Done         | Status = "Cancelled"                       |
+| **14. Approve/Reject Appointment (Doctor)**         | ✅ Done         | Updates status                             |
+| **15. Manage Doctor Schedules (Doctor CRUD)**       | ❌ Not Yet      | Next after Hospital/Doctor CRUD            |
+| **16. Patient Profile / Appointment History**       | ✅ Done         | Patient → MyAppointments                   |
+| **17. Session Handling (Login & Role)**             | ✅ Done         | Session variables used                     |
+| **18. Bootstrap UI + Razor Pages**                  | ✅ Done         | Used in views                              |
+| **19. Final Testing with all modules linked**       | 🔄 Partially   | Will confirm once all modules are complete |
+| **20. Deployment on localhost with layout**         | ✅ In Structure | Layout added, runs on localhost            |
+
+
+Flow Diagram (Simplified)
+
+                     ┌──────────────────────┐
+                     │     Login Page       │
+                     └──────┬───────────────┘
+                            ↓
+     ┌───────────── Admin Dashboard ─────────────┐
+     ↓                                          ↓
+Hospital CRUD                          Doctor CRUD + Assign
+     ↓                                          ↓
+Schedule Management  ◄────────────┐      Patient List
+     ↓                            │
+     └── View/Edit/Delete ────────┘
+
+ ┌────────────── Patient Dashboard ─────────────┐
+ ↓                                             ↓
+Register → Login                  View Doctor List & Availability
+                                      ↓
+                          Book Appointment → Confirmed
+                                      ↓
+                            View/Cancel Appointment
+
+ ┌────────────── Doctor Dashboard ──────────────┐
+ ↓                                             ↓
+  View Assigned Schedule ← From Admin           ↓
+  View Upcoming Appointments                    ↓
+  Update Appointment Status (Completed/Cancelled)
+
+
+
+
+
+
+
+
+Absolutely! Here's a detailed list of all Controllers, Models, and Razor Views (Pages) needed for the Multi-Hospital Appointment Management System.
+
+✅ 1. CONTROLLERS
+Controller Name	Purpose
+AccountController.cs	Login, Register, Logout (for all roles)
+HomeController.cs	Dashboard logic (redirect to specific dashboard based on role)
+HospitalController.cs	Admin CRUD for managing hospitals
+DoctorController.cs	Admin CRUD for doctors
+PatientController.cs	Admin view of patients, patient self-profile
+ScheduleController.cs	Doctor/Admin: Manage available slots
+AppointmentController.cs	Patient books appointment, doctor/admin views & updates
+AdminController.cs (optional)	For Admin-specific reports or user-role management
+DashboardController.cs (optional alternative to Home)	Handles role-based redirection/views
+
+✅ 2. MODELS
+Model Name	Purpose
+User.cs	Represents login user with role & hospital link
+Role.cs	Stores roles (Admin, Doctor, Patient)
+Hospital.cs	Stores hospital information
+Doctor.cs	Doctor profile, linked to hospital
+Patient.cs	Patient profile, basic info
+Schedule.cs	Doctor availability (Date, Time)
+Appointment.cs	Appointment details (patient, doctor, time, status)
+
+✅ 3. VIEWMODELS (Optional but useful)
+ViewModel Name	Purpose
+LoginViewModel.cs	Handles login form data
+RegisterViewModel.cs	Patient registration
+AppointmentBookingViewModel.cs	Combined view for booking (doctor list + schedule + form)
+
+✅ 4. RAZOR VIEWS (UNDER /Views/ FOLDER)
+Each controller has its own view folder:
+
+🔹 /Views/Account/
+Login.cshtml
+
+Register.cshtml
+
+🔹 /Views/Hospital/
+Index.cshtml – List hospitals
+
+Create.cshtml – Add hospital
+
+Edit.cshtml – Edit hospital
+
+Delete.cshtml – Confirm delete
+
+🔹 /Views/Doctor/
+Index.cshtml
+
+Create.cshtml
+
+Edit.cshtml
+
+Delete.cshtml
+
+Details.cshtml (optional)
+
+🔹 /Views/Patient/
+Index.cshtml – List all patients (admin)
+
+Profile.cshtml – Patient personal info (if needed)
+
+🔹 /Views/Schedule/
+Index.cshtml – View all schedules
+
+Create.cshtml – Add availability
+
+Edit.cshtml – Edit slot
+
+Delete.cshtml
+
+🔹 /Views/Appointment/
+Index.cshtml – Patient or doctor sees appointments
+
+Create.cshtml – Patient books appointment
+
+Details.cshtml – Doctor sees appointment info
+
+UpdateStatus.cshtml – Doctor changes status (optional)
+
+🔹 /Views/Home/ or /Views/Dashboard/
+Dashboard.cshtml – shows different content based on role (Admin/Doctor/Patient)
+
+✅ Layout and Shared Pages
+🔹 /Views/Shared/
+_Layout.cshtml – Top menu, logout, navigation
+
+_ValidationScriptsPartial.cshtml
+
+Error.cshtml – Exception display
+
+✅ Summary Table
+Type	Example
+Controllers	DoctorController.cs, AppointmentController.cs
+Models	Doctor.cs, Schedule.cs
+ViewModels	LoginViewModel.cs, AppointmentBookingViewModel.cs
+Views	Views/Doctor/Create.cshtml, Views/Appointment/Index.cshtml

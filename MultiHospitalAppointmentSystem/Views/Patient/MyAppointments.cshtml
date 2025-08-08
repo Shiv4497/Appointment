@@ -1,0 +1,43 @@
+﻿@model IEnumerable<MultiHospitalAppointmentSystem.Models.Appointment>
+
+@{
+    ViewData["Title"] = "My Appointments";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mt-4">My Appointments</h2>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Doctor</th>
+            <th>Hospital</th>
+            <th>Date & Time</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.Doctor?.FirstName @a.Doctor?.LastName</td>
+                <td>@a.Hospital?.HospitalName</td>
+                <td>@a.AppointmentDateTime.ToString("g")</td>
+                <td>@a.ReasonForVisit</td>
+                <td>@a.Status</td>
+                <td>
+                    @if (a.Status != "Cancelled")
+                    {
+                        <a asp-controller="Appointment" asp-action="Cancel" asp-route-id="@a.AppointmentID"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Are you sure you want to cancel this appointment?');">
+                            Cancel
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

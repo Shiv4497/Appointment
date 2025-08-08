@@ -1,0 +1,59 @@
+﻿@model IEnumerable<MultiHospitalAppointmentSystem.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Doctor Appointments";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mt-3">My Patient Appointments</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Patient</th>
+            <th>Hospital</th>
+            <th>Date & Time</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.Patient.FirstName @a.Patient.LastName</td>
+                <td>@a.Hospital.HospitalName</td>
+                <td>@a.AppointmentDateTime.ToString("g")</td>
+                <td>@a.ReasonForVisit</td>
+                <td>@a.Status</td>
+                <td>
+                    @if (a.Status == "Pending")
+                    {
+                        <a asp-action="Approve"
+                           asp-route-id="@a.AppointmentID"
+                           class="btn btn-sm btn-success me-2">
+                            Approve
+                        </a>
+
+                        <a asp-action="Reject"
+                           asp-route-id="@a.AppointmentID"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Are you sure you want to reject this appointment?');">
+                            Reject
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">@a.Status</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

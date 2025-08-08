@@ -1,0 +1,21 @@
+﻿@model MultiHospitalAppointmentSystem.Models.Hospital
+
+@{
+    ViewData["Title"] = "Delete Hospital";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Are you sure you want to delete this hospital?</h2>
+
+<div class="alert alert-danger">
+    <strong>@Model.HospitalName</strong><br />
+    @Model.Address<br />
+    @Model.ContactNumber<br />
+    @Model.Email
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="HospitalID" />
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

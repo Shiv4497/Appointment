@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Reports";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Reports</h2>
+
+<h4>Appointments by Hospital</h4>
+<table class="table table-bordered">
+    <thead><tr><th>Hospital</th><th>Total Appointments</th></tr></thead>
+    <tbody>
+        @foreach (var item in ViewBag.HospitalReport)
+        {
+            <tr><td>@item.HospitalName</td><td>@item.Count</td></tr>
+        }
+    </tbody>
+</table>
+
+<h4>Appointments by Doctor</h4>
+<table class="table table-bordered">
+    <thead><tr><th>Doctor</th><th>Total Appointments</th></tr></thead>
+    <tbody>
+        @foreach (var item in ViewBag.DoctorReport)
+        {
+            <tr><td>@item.DoctorName</td><td>@item.Count</td></tr>
+        }
+    </tbody>
+</table>
+
+<h4>Appointment Status Summary</h4>
+<table class="table table-bordered">
+    <thead><tr><th>Status</th><th>Count</th></tr></thead>
+    <tbody>
+        @foreach (var item in ViewBag.StatusReport)
+        {
+            <tr><td>@item.Status</td><td>@item.Count</td></tr>
+        }
+    </tbody>
+</table>

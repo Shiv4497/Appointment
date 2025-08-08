@@ -1,0 +1,39 @@
+﻿@model IEnumerable<MultiHospitalAppointmentSystem.Models.Schedule>
+
+@{
+    ViewData["Title"] = "All Schedules";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mt-3">All Doctor Schedules</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Add New Schedule</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Doctor</th>
+            <th>Hospital</th>
+            <th>Day</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Doctor?.FirstName @item.Doctor?.LastName</td>
+                <td>@item.Hospital?.HospitalName</td>
+                <td>@item.DayOfWeek</td>
+                <td>@item.StartTime</td>
+                <td>@item.EndTime</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.ScheduleID" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.ScheduleID" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
